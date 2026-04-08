@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- saved from url=(0039)file:///C:/Users/user/Desktop/shox.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Проверка зависимости</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial';
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    color: white;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #000;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #222;
+    transform: scale(1.05);
+}
+
+.result {
+    margin-top: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>📱 Проверка зависимости</h2>
+
+    <input id="x1" placeholder="Часы в телефоне">
+    <input id="x2" placeholder="Проверки">
+
+    <button onclick="check()">Проверить</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function check() {
+    let x1 = parseFloat(document.getElementById("x1").value);
+    let x2 = parseFloat(document.getElementById("x2").value);
+
+    if (isNaN(x1) || isNaN(x2)) {
+        alert("Введите числа");
+        return;
+    }
+
+    let y = (0.6*x1 + 0.4*x2 + 0.3*x1 + 0.7*x2 + 0.5*x1 + 0.5*x2 + 0.2*x1 + 0.8*x2)/2;
+
+    let level = "";
+    if (y < 30) level = "НИЗКИЙ 😌";
+    else if (y < 70) level = "СРЕДНИЙ 😐";
+    else level = "ВЫСОКИЙ 📱🔥";
+
+    document.getElementById("result").innerText =
+        "Уровень: " + level + "\nY = " + y.toFixed(2);
+}
+</script>
+
+
+</body></html>
